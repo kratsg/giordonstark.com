@@ -1,5 +1,5 @@
 ---
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import { readFileSync } from "node:fs";
 import { humanizeDate } from "../utils/date";
 
@@ -45,7 +45,7 @@ const communityPapers = [...(serviceData.community_papers ?? [])].sort((a, b) =>
 <section
   id="service"
   class="section-fade relative bg-gray-50/60"
-  style="z-index: 1;"
+  style="z-index: 1"
 >
   <div class="mx-auto max-w-5xl px-6 py-20">
     <!-- Section header -->
@@ -67,28 +67,28 @@ const communityPapers = [...(serviceData.community_papers ?? [])].sort((a, b) =>
         <span class="h-px flex-1 bg-gray-200"></span>
       </h3>
       <div class="divide-y divide-gray-100">
-        {
-          serviceData.roles.map((item) => (
-            <div class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between">
-              <div class="flex-1">
-                <p class="text-brand-text text-sm leading-snug font-medium">
-                  {item.title}
-                </p>
-                <p class="text-brand-accent mt-0.5 text-xs font-medium">
-                  {item.role}
-                </p>
-                {item.description && (
-                  <p class="text-brand-muted mt-1.5 max-w-[60ch] text-xs leading-relaxed">
-                    {item.description}
-                  </p>
-                )}
-              </div>
-              <span class="text-brand-muted shrink-0 self-start rounded-full border border-gray-100 bg-gray-50 px-2.5 py-1 text-xs tabular-nums">
-                {item.period}
-              </span>
-            </div>
-          ))
-        }
+        {serviceData.roles.map((item) => <div
+          class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between"
+        >
+          <div class="flex-1">
+            <p class="text-brand-text text-sm leading-snug font-medium">
+              {item.title}
+            </p>
+            <p class="text-brand-accent mt-0.5 text-xs font-medium">
+              {item.role}
+            </p>
+            {item.description && <p
+              class="text-brand-muted mt-1.5 max-w-[60ch] text-xs leading-relaxed"
+            >
+              {item.description}
+            </p>}
+          </div>
+          <span
+            class="text-brand-muted shrink-0 self-start rounded-full border border-gray-100 bg-gray-50 px-2.5 py-1 text-xs tabular-nums"
+          >
+            {item.period}
+          </span>
+        </div>)}
       </div>
     </div>
 
@@ -101,68 +101,66 @@ const communityPapers = [...(serviceData.community_papers ?? [])].sort((a, b) =>
         <span class="h-px flex-1 bg-gray-200"></span>
       </h3>
       <div class="divide-y divide-gray-100">
-        {
-          serviceData.american_red_cross.map((item) => (
-            <div class="flex flex-col gap-2 py-3 sm:flex-row sm:items-baseline sm:justify-between">
-              <div>
-                <span class="text-brand-text text-sm font-medium">
-                  {item.title}
-                </span>
-                <span class="text-brand-muted text-sm">
-                  {" "}
-                  · {item.organization}
-                </span>
-              </div>
-              <span class="text-brand-muted shrink-0 text-xs">
-                {item.period}
-              </span>
-            </div>
-          ))
-        }
+        {serviceData.american_red_cross.map((item) => <div
+          class="flex flex-col gap-2 py-3 sm:flex-row sm:items-baseline sm:justify-between"
+        >
+          <div>
+            <span class="text-brand-text text-sm font-medium">
+              {item.title}
+            </span>
+            <span class="text-brand-muted text-sm">
+              {" "}
+              · {item.organization}
+            </span>
+          </div>
+          <span class="text-brand-muted shrink-0 text-xs">
+            {item.period}
+          </span>
+        </div>)}
       </div>
     </div>
 
     <!-- Community papers & white papers -->
-    {
-      communityPapers.length > 0 && (
-        <div class="mb-14">
-          <h3 class="text-brand-muted mb-6 flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase">
-            <span>Community Papers &amp; Reports</span>
-            <span class="h-px flex-1 bg-gray-200" />
-          </h3>
-          <div class="divide-y divide-gray-100">
-            {communityPapers.map((paper) => (
-              <div class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between">
-                <div class="flex-1">
-                  {paper.url ? (
-                    <a
-                      href={paper.url}
-                      target="_blank"
-                      rel="noopener"
-                      class="text-brand-text hover:text-brand-accent text-sm font-medium transition-colors duration-200"
-                    >
-                      {paper.title}
-                    </a>
-                  ) : (
-                    <p class="text-brand-text text-sm font-medium">
-                      {paper.title}
-                    </p>
-                  )}
-                  {paper.description && (
-                    <p class="text-brand-muted mt-1 max-w-[60ch] text-xs leading-relaxed">
-                      {paper.description}
-                    </p>
-                  )}
-                </div>
-                <span class="text-brand-muted shrink-0 self-start rounded-full border border-gray-100 bg-gray-50 px-2.5 py-1 text-xs tabular-nums">
-                  {humanizeDate(paper.date)}
-                </span>
-              </div>
-            ))}
+    {communityPapers.length > 0 && <div class="mb-14">
+      <h3
+        class="text-brand-muted mb-6 flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase"
+      >
+        <span>Community Papers &amp; Reports</span>
+        <span class="h-px flex-1 bg-gray-200" />
+      </h3>
+      <div class="divide-y divide-gray-100">
+        {communityPapers.map((paper) => <div
+          class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between"
+        >
+          <div class="flex-1">
+            {paper.url ? (
+              <a
+                href={paper.url}
+                target="_blank"
+                rel="noopener"
+                class="text-brand-text hover:text-brand-accent text-sm font-medium transition-colors duration-200"
+              >
+                {paper.title}
+              </a>
+            ) : (
+              <p class="text-brand-text text-sm font-medium">
+                {paper.title}
+              </p>
+            )}
+            {paper.description && <p
+              class="text-brand-muted mt-1 max-w-[60ch] text-xs leading-relaxed"
+            >
+              {paper.description}
+            </p>}
           </div>
-        </div>
-      )
-    }
+          <span
+            class="text-brand-muted shrink-0 self-start rounded-full border border-gray-100 bg-gray-50 px-2.5 py-1 text-xs tabular-nums"
+          >
+            {humanizeDate(paper.date)}
+          </span>
+        </div>)}
+      </div>
+    </div>}
 
     <!-- Outreach -->
     <div>
@@ -173,36 +171,36 @@ const communityPapers = [...(serviceData.community_papers ?? [])].sort((a, b) =>
         <span class="h-px flex-1 bg-gray-200"></span>
       </h3>
       <div class="divide-y divide-gray-100">
-        {
-          serviceData.outreach.map((item) => (
-            <div class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between">
-              <div class="flex-1">
-                {item.url ? (
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener"
-                    class="text-brand-text hover:text-brand-accent text-sm font-medium transition-colors duration-200"
-                  >
-                    {item.title}
-                  </a>
-                ) : (
-                  <p class="text-brand-text text-sm font-medium">
-                    {item.title}
-                  </p>
-                )}
-                {item.description && (
-                  <p class="text-brand-muted mt-1 max-w-[60ch] text-xs leading-relaxed">
-                    {item.description}
-                  </p>
-                )}
-              </div>
-              <span class="text-brand-muted shrink-0 self-start text-xs tabular-nums">
-                {item.period}
-              </span>
-            </div>
-          ))
-        }
+        {serviceData.outreach.map((item) => <div
+          class="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between"
+        >
+          <div class="flex-1">
+            {item.url ? (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener"
+                class="text-brand-text hover:text-brand-accent text-sm font-medium transition-colors duration-200"
+              >
+                {item.title}
+              </a>
+            ) : (
+              <p class="text-brand-text text-sm font-medium">
+                {item.title}
+              </p>
+            )}
+            {item.description && <p
+              class="text-brand-muted mt-1 max-w-[60ch] text-xs leading-relaxed"
+            >
+              {item.description}
+            </p>}
+          </div>
+          <span
+            class="text-brand-muted shrink-0 self-start text-xs tabular-nums"
+          >
+            {item.period}
+          </span>
+        </div>)}
       </div>
     </div>
   </div>

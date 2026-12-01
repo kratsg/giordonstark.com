@@ -135,3 +135,5 @@ Each component defines the TypeScript interface for its YAML at the top of the f
 ## Validation
 
 Run `pixi run test` after any edit to catch broken date strings. Run `pixi run build` to confirm the site builds cleanly. Run `pixi run check` to confirm everything looks ok.
+
+`compressHTML` in `astro.config.mjs` and `astroCompressHTML` in `.prettierrc` must always be changed together (`true` ↔ `"html"`); a mismatch lets Prettier move line breaks that change rendered spacing between words.

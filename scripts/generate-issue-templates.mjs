@@ -395,7 +395,9 @@ for (const template of TEMPLATES) {
 
   writeFileSync(
     resolve(OUTPUT_DIR, `${template.id}.yml`),
-    GENERATED_HEADER + dump(issueTemplate, { lineWidth: -1 }),
+    // Double quotes match Prettier's YAML style, keeping the CI drift check clean.
+    GENERATED_HEADER +
+      dump(issueTemplate, { lineWidth: -1, quoteStyle: "double" }),
   );
   console.log(`✓ ${template.id}.yml`);
 }
