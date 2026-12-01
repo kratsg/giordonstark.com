@@ -16,7 +16,7 @@ const { items } = yaml.load(
 <section
   id="media"
   class="section-fade bg-brand-bg relative"
-  style="z-index: 1;"
+  style="z-index: 1"
 >
   <div class="mx-auto max-w-5xl px-6 py-20">
     <!-- Section header -->
@@ -30,7 +30,9 @@ const { items } = yaml.load(
     </div>
 
     <div>
-      {items.map((item) => <MediaItem item={item} />)}
+      {items.map((item) => (
+        <MediaItem item={item} />
+      ))}
     </div>
   </div>
 </section>

@@ -60,12 +60,10 @@ const typeInfo = typeConfig[item.type] ?? {
       >
     </div>
     <p class="text-brand-muted mb-1 text-xs font-medium">{item.source}</p>
-    {
-      item.description && (
-        <p class="text-brand-muted line-clamp-2 text-xs leading-relaxed">
-          {item.description}
-        </p>
-      )
-    }
+    {item.description && <p
+      class="text-brand-muted line-clamp-2 text-xs leading-relaxed"
+    >
+      {item.description}
+    </p>}
   </div>
 </div>

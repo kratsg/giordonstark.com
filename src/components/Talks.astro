@@ -36,7 +36,7 @@ const contributedTalks = talks.filter((t) => !INVITED_TYPES.has(t.type));
 <section
   id="talks"
   class="section-fade bg-brand-bg relative"
-  style="z-index: 1;"
+  style="z-index: 1"
 >
   <div class="mx-auto max-w-5xl px-6 py-20">
     <!-- Section header -->
@@ -65,11 +65,9 @@ const contributedTalks = talks.filter((t) => !INVITED_TYPES.has(t.type));
         <span class="h-px flex-1 bg-gray-100"></span>
       </h3>
       <div class="space-y-3">
-        {
-          abstractsData.abstracts.map((entry, i) => (
-            <TalkAbstract entry={entry} index={i} />
-          ))
-        }
+        {abstractsData.abstracts.map((entry, i) => (
+          <TalkAbstract entry={entry} index={i} />
+        ))}
       </div>
     </div>
 
@@ -106,32 +104,32 @@ const contributedTalks = talks.filter((t) => !INVITED_TYPES.has(t.type));
             Seminar · Colloquium · Plenary
           </p>
           <div class="divide-y divide-gray-100">
-            {
-              invitedTalks.map((talk) => (
-                <div class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between">
-                  <div class="flex items-baseline gap-2">
-                    <span class="bg-brand-accent/8 text-brand-accent shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase">
-                      {talk.type}
-                    </span>
-                    {talk.url ? (
-                      <a
-                        href={talk.url}
-                        target="_blank"
-                        rel="noopener"
-                        class="text-brand-text hover:text-brand-accent text-sm transition-colors duration-200"
-                      >
-                        {talk.venue}
-                      </a>
-                    ) : (
-                      <span class="text-brand-text text-sm">{talk.venue}</span>
-                    )}
-                  </div>
-                  <span class="text-brand-muted shrink-0 text-xs tabular-nums">
-                    {humanizeDate(talk.date)}
-                  </span>
-                </div>
-              ))
-            }
+            {invitedTalks.map((talk) => <div
+              class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between"
+            >
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="bg-brand-accent/8 text-brand-accent shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase"
+                >
+                  {talk.type}
+                </span>
+                {talk.url ? (
+                  <a
+                    href={talk.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-brand-text hover:text-brand-accent text-sm transition-colors duration-200"
+                  >
+                    {talk.venue}
+                  </a>
+                ) : (
+                  <span class="text-brand-text text-sm">{talk.venue}</span>
+                )}
+              </div>
+              <span class="text-brand-muted shrink-0 text-xs tabular-nums">
+                {humanizeDate(talk.date)}
+              </span>
+            </div>)}
           </div>
         </div>
 
@@ -146,11 +144,46 @@ const contributedTalks = talks.filter((t) => !INVITED_TYPES.has(t.type));
             Parallel · Poster
           </p>
           <div class="divide-y divide-gray-100" id="contributed-list">
-            {
-              contributedTalks.slice(0, 10).map((talk) => (
-                <div class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between">
+            {contributedTalks.slice(0, 10).map((talk) => <div
+              class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between"
+            >
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="bg-brand-accent/8 text-brand-accent shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase"
+                >
+                  {talk.type}
+                </span>
+                {talk.url ? (
+                  <a
+                    href={talk.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-brand-text hover:text-brand-accent text-sm transition-colors duration-200"
+                  >
+                    {talk.venue}
+                  </a>
+                ) : (
+                  <span class="text-brand-text text-sm">{talk.venue}</span>
+                )}
+              </div>
+              <span class="text-brand-muted shrink-0 text-xs tabular-nums">
+                {humanizeDate(talk.date)}
+              </span>
+            </div>)}
+          </div>
+          {contributedTalks.length > 10 && (
+            <>
+              <div
+                id="contributed-extra"
+                class="hidden divide-y divide-gray-100"
+              >
+                {contributedTalks.slice(10).map((talk) => <div
+                  class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between"
+                >
                   <div class="flex items-baseline gap-2">
-                    <span class="bg-brand-accent/8 text-brand-accent shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase">
+                    <span
+                      class="bg-brand-accent/8 text-brand-accent shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase"
+                    >
                       {talk.type}
                     </span>
                     {talk.url ? (
@@ -163,59 +196,24 @@ const contributedTalks = talks.filter((t) => !INVITED_TYPES.has(t.type));
                         {talk.venue}
                       </a>
                     ) : (
-                      <span class="text-brand-text text-sm">{talk.venue}</span>
+                      <span class="text-brand-text text-sm">
+                        {talk.venue}
+                      </span>
                     )}
                   </div>
                   <span class="text-brand-muted shrink-0 text-xs tabular-nums">
                     {humanizeDate(talk.date)}
                   </span>
-                </div>
-              ))
-            }
-          </div>
-          {
-            contributedTalks.length > 10 && (
-              <>
-                <div
-                  id="contributed-extra"
-                  class="hidden divide-y divide-gray-100"
-                >
-                  {contributedTalks.slice(10).map((talk) => (
-                    <div class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:justify-between">
-                      <div class="flex items-baseline gap-2">
-                        <span class="bg-brand-accent/8 text-brand-accent shrink-0 rounded px-1.5 py-0.5 text-[9px] font-semibold tracking-wide uppercase">
-                          {talk.type}
-                        </span>
-                        {talk.url ? (
-                          <a
-                            href={talk.url}
-                            target="_blank"
-                            rel="noopener"
-                            class="text-brand-text hover:text-brand-accent text-sm transition-colors duration-200"
-                          >
-                            {talk.venue}
-                          </a>
-                        ) : (
-                          <span class="text-brand-text text-sm">
-                            {talk.venue}
-                          </span>
-                        )}
-                      </div>
-                      <span class="text-brand-muted shrink-0 text-xs tabular-nums">
-                        {humanizeDate(talk.date)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  id="contributed-toggle"
-                  class="text-brand-accent hover:text-brand-accent/80 mt-4 text-sm font-medium transition-colors duration-200"
-                >
-                  Show {contributedTalks.length - 10} more ↓
-                </button>
-              </>
-            )
-          }
+                </div>)}
+              </div>
+              <button
+                id="contributed-toggle"
+                class="text-brand-accent hover:text-brand-accent/80 mt-4 text-sm font-medium transition-colors duration-200"
+              >
+                Show {contributedTalks.length - 10} more ↓
+              </button>
+            </>
+          )}
         </div>
       </div>
     </div>

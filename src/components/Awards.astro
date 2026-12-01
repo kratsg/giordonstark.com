@@ -21,7 +21,7 @@ const { awards } = yaml.load(
 <section
   id="awards"
   class="section-fade bg-brand-bg relative"
-  style="z-index: 1;"
+  style="z-index: 1"
 >
   <div class="mx-auto max-w-5xl px-6 py-20">
     <!-- Section header -->
@@ -35,36 +35,36 @@ const { awards } = yaml.load(
     </div>
 
     <div class="divide-y divide-gray-100">
-      {
-        awards.map((award) => (
-          <div class="group -mx-3 flex flex-col gap-2 rounded-lg px-3 py-5 transition-colors duration-200 hover:bg-gray-50/60 sm:flex-row sm:items-baseline sm:justify-between">
-            <div class="flex-1">
-              {award.url ? (
-                <a
-                  href={award.url}
-                  target="_blank"
-                  rel="noopener"
-                  class="text-brand-text hover:text-brand-accent leading-snug font-medium transition-colors duration-200"
-                >
-                  {award.name}
-                </a>
-              ) : (
-                <p class="text-brand-text leading-snug font-medium">
-                  {award.name}
-                </p>
-              )}
-              {(award.description || award.citation) && (
-                <p class="text-brand-muted mt-1.5 max-w-[65ch] text-sm leading-relaxed italic">
-                  {award.citation ?? award.description}
-                </p>
-              )}
-            </div>
-            <span class="text-brand-muted shrink-0 text-sm font-medium tabular-nums">
-              {award.date}
-            </span>
-          </div>
-        ))
-      }
+      {awards.map((award) => <div
+        class="group -mx-3 flex flex-col gap-2 rounded-lg px-3 py-5 transition-colors duration-200 hover:bg-gray-50/60 sm:flex-row sm:items-baseline sm:justify-between"
+      >
+        <div class="flex-1">
+          {award.url ? (
+            <a
+              href={award.url}
+              target="_blank"
+              rel="noopener"
+              class="text-brand-text hover:text-brand-accent leading-snug font-medium transition-colors duration-200"
+            >
+              {award.name}
+            </a>
+          ) : (
+            <p class="text-brand-text leading-snug font-medium">
+              {award.name}
+            </p>
+          )}
+          {(award.description || award.citation) && <p
+            class="text-brand-muted mt-1.5 max-w-[65ch] text-sm leading-relaxed italic"
+          >
+            {award.citation ?? award.description}
+          </p>}
+        </div>
+        <span
+          class="text-brand-muted shrink-0 text-sm font-medium tabular-nums"
+        >
+          {award.date}
+        </span>
+      </div>)}
     </div>
   </div>
 </section>
